@@ -1,0 +1,51 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getGuiasPublicados, type Guia } from '../../lib/guias';
+import { editoriaNome, fmtData } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const guias = await getGuiasPublicados();
+  return guias.map((guia) => ({ params: { slug: guia.id }, props: { guia } }));
+}
+
+interface Props { guia: Guia }
+const { guia } = Astro.props;
+const { Content } = await render(guia);
+const d = guia.data;
+---
+<BaseLayout title={d.title} description={d.description} image={d.image} type="article">
+  <article class="guia">
+    <p class="kicker"><a href={`/${d.editoria}/`}>{editoriaNome(d.editoria)}</a></p>
+    <h1>{d.title}</h1>
+    <p class="lead">{d.description}</p>
+    <p class="meta">
+      Por {d.author}
+      {d.reviewer && <> · Revisão de {d.reviewer}</>}
+      {' · '}{fmtData(d.publishedAt)}
+      {d.updatedAt && <> · Atualizado em {fmtData(d.updatedAt)}</>}
+      {d.conferidoEm && <> · <span class="selo">Conferido em {fmtData(d.conferidoEm)}</span></>}
+    </p>
+    {d.sponsored && (
+      <p class="aviso-parceiro">
+        Conteúdo de parceiro: este guia foi produzido em parceria comercial e está
+        identificado como tal, conforme a nossa <a href="/politica-editorial/">política editorial</a>.
+      </p>
+    )}
+    {d.image && (
+      <figure class="capa">
+        <img src={d.image} alt="" />
+        {d.imageCredit && <figcaption>{d.imageCredit}</figcaption>}
+      </figure>
+    )}
+    <div class="corpo">
+      <Content />
+    </div>
+    {d.sourceName && (
+      <p class="fonte">
+        Fonte principal: {d.sourceUrl ? <a href={d.sourceUrl} rel="noopener">{d.sourceName}</a> : d.sourceName}.
+        Encontrou um erro? Veja como pedir correção na página de <a href="/correcoes/">Correções</a>.
+      </p>
+    )}
+  </article>
+</BaseLayout>

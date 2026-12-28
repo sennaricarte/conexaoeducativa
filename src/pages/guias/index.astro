@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CardGuia from '../../components/CardGuia.astro';
+import { getGuiasPublicados } from '../../lib/guias';
+
+const guias = await getGuiasPublicados();
+---
+<BaseLayout
+  title="Guias"
+  description="Guias de decisão educacional do Conexão Educativa: bolsas e acesso, escola e faculdade, cursos e carreira, família e aprendizagem, professor e escola."
+>
+  <p class="kicker">Acervo</p>
+  <h1>Guias</h1>
+  <p class="lead">
+    Guias com fonte primária, prazo conferido e passo a passo. Cada texto entra no ar
+    depois de conferido na fonte oficial, com autor identificado.
+  </p>
+  {guias.length > 0 ? (
+    <div class="grade">
+      {guias.map((guia) => <CardGuia guia={guia} />)}
+    </div>
+  ) : (
+    <p>
+      A primeira leva de guias está em preparação. Enquanto isso, veja o
+      <a href="/calendario-educacional-2027/"> calendário educacional 2027</a> com os
+      prazos já confirmados.
+    </p>
+  )}
+</BaseLayout>

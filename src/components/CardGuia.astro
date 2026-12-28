@@ -1,0 +1,16 @@
+---
+import type { Guia } from '../lib/guias';
+import { urlGuia } from '../lib/guias';
+import { editoriaNome, fmtData } from '../lib/site';
+
+interface Props { guia: Guia }
+const { guia } = Astro.props;
+const { title, description, editoria, publishedAt, image, sponsored } = guia.data;
+---
+<article class="card">
+  {image && <img class="card-img" src={image} alt="" loading="lazy" />}
+  <p class="kicker">{editoriaNome(editoria)}{sponsored ? ' · Conteúdo de parceiro' : ''}</p>
+  <h3><a href={urlGuia(guia)}>{title}</a></h3>
+  <p>{description}</p>
+  <p class="meta">{fmtData(publishedAt)}</p>
+</article>

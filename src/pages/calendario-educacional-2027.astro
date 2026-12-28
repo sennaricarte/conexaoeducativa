@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Calendário educacional 2027';
+const description =
+  'Prazos confirmados de Enem, Sisu, ProUni e Fies em 2027, com a fonte oficial de cada data. ProUni e Fies aguardando edital dos candidatos.';
+---
+<BaseLayout title={title} description={description}>
+  <article class="pagina" style="max-width:900px">
+    <p class="kicker">Página viva, atualizada a cada edital</p>
+    <h1>Calendário educacional 2027</h1>
+    <p class="lead">
+      Os prazos que decidem o começo de 2027 para quem fez o Enem, busca bolsa ou vai
+      financiar a faculdade. Cada data abaixo foi conferida na fonte oficial indicada.
+      Quando o edital ainda não saiu, dizemos que não saiu: previsão não é data.
+    </p>
+    <p><span class="selo">Conferido em 28/12/2026</span></p>
+
+    <h2 class="secao">Datas confirmadas</h2>
+    <div class="tabela-rolavel">
+      <table class="prazos">
+        <thead>
+          <tr><th>Data</th><th>O que acontece</th><th>Fonte oficial</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>18/01/2027</strong></td>
+            <td>Resultado do Enem 2026, com as notas das quatro áreas e da redação, na Página do Participante.</td>
+            <td>Inep, anúncio oficial da divulgação dos resultados.</td>
+          </tr>
+          <tr>
+            <td><strong>19 a 23/01/2027</strong></td>
+            <td>Inscrições do Sisu 2027, gratuitas e somente pela internet, no Portal Único de Acesso ao Ensino Superior, até as 23h59 de 23/01 no horário de Brasília. Valem notas do Enem 2024, 2025 ou 2026, sem zerar a redação e sem ter participado como treineiro.</td>
+            <td>Edital SESu/MEC nº 98, publicado em 18/12/2026.</td>
+          </tr>
+          <tr>
+            <td><strong>29/01/2027</strong></td>
+            <td>Resultado da chamada regular do Sisu 2027, que é única. A matrícula segue o cronograma de cada instituição.</td>
+            <td>Edital SESu/MEC nº 98.</td>
+          </tr>
+          <tr>
+            <td><strong>29/01 a 02/02/2027</strong></td>
+            <td>Manifestação de interesse na lista de espera do Sisu, para uma das opções de inscrição, até as 23h59 de 02/02.</td>
+            <td>Edital SESu/MEC nº 98.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="secao">Aguardando edital</h2>
+    <div class="tabela-rolavel">
+      <table class="prazos">
+        <thead>
+          <tr><th>Programa</th><th>Situação em 28/12/2026</th><th>Referência do ano anterior</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ProUni 2027, primeiro semestre</strong></td>
+            <td>Edital dos candidatos ainda não publicado pelo MEC. Só saiu o edital de adesão das faculdades, que não traz datas para o estudante.</td>
+            <td>Em 2026, as inscrições foram de 26 a 29/01, logo depois do Sisu. É referência, não promessa de data.</td>
+          </tr>
+          <tr>
+            <td><strong>Fies 2027, primeiro semestre</strong></td>
+            <td>Edital dos candidatos ainda não publicado pelo MEC. Só saiu a etapa de participação das faculdades.</td>
+            <td>Em 2026, as inscrições foram de 3 a 6/02. É referência, não promessa de data.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="secao">Como usar este calendário</h2>
+    <ul>
+      <li>Teste o acesso à conta gov.br antes de 18/01. Inscrição de Sisu, ProUni e Fies é feita com ela, e o prazo de cada programa é curto.</li>
+      <li>Inscrição nesses programas é gratuita e feita só no Portal Único do MEC. Site ou mensagem cobrando taxa é golpe.</li>
+      <li>Edital pode mudar prazo. Antes de cada data, confira a página oficial do programa, linkada nos nossos guias.</li>
+      <li>Esta página é atualizada a cada edital, chamada e resultado, sem trocar de endereço.</li>
+    </ul>
+
+    <p class="fonte">
+      Fontes: Inep, para o resultado do Enem 2026; Edital SESu/MEC nº 98, publicado em
+      18/12/2026, para o Sisu 2027; situação de ProUni e Fies conferida em 28/12/2026,
+      ainda sem edital de candidatos para o primeiro semestre de 2027.
+    </p>
+  </article>
+</BaseLayout>

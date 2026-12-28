@@ -1,0 +1,1 @@
+{"dependencies":{"@astrojs/rss":"^4.0.0","@astrojs/sitemap":"^3.0.0","astro":"^5.0.0"},"devDependencies":{"wrangler":"^4.0.0"},"name":"conexaoeducativa","private":true,"scripts":{"astro":"astro","build":"astro build","deploy":"astro build && wrangler deploy","dev":"astro dev","preview":"astro preview","preview:cf":"astro build && wrangler dev"},"type":"module","version":"0.1.0"}

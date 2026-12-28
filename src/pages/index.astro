@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CardGuia from '../components/CardGuia.astro';
+import { SITE, EDITORIAS } from '../lib/site';
+import { getGuiasPublicados } from '../lib/guias';
+
+const guias = await getGuiasPublicados();
+const recentes = guias.slice(0, 6);
+---
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <section class="hero">
+    <p class="kicker">Guia de decisão educacional</p>
+    <h1>Educação explicada para quem precisa decidir</h1>
+    <p>
+      Bolsa, matrícula, escola, faculdade, curso e carreira: guias com fonte primária,
+      prazo conferido no edital e passo a passo, para pais e estudantes decidirem sem
+      depender de propaganda de instituição.
+    </p>
+    <div class="acoes">
+      <a class="botao" href="/calendario-educacional-2027/">Calendário educacional 2027</a>
+      <a class="botao secundario" href="/bolsas-e-acesso/">Bolsas e acesso</a>
+    </div>
+  </section>
+
+  <h2 class="secao">Prazos que decidem janeiro</h2>
+  <div class="datas">
+    <div class="data-card">
+      <strong>18/01/2027</strong>
+      <span>Resultado do Enem 2026, na Página do Participante do Inep.</span>
+    </div>
+    <div class="data-card">
+      <strong>19 a 23/01/2027</strong>
+      <span>Inscrições do Sisu 2027, gratuitas, no Portal Único do MEC.</span>
+    </div>
+    <div class="data-card">
+      <strong>29/01/2027</strong>
+      <span>Resultado da chamada regular do Sisu e abertura da lista de espera, até 02/02.</span>
+    </div>
+    <div class="data-card aguardando">
+      <strong>ProUni e Fies 2027</strong>
+      <span>Editais dos candidatos ainda não publicados. Sem data oficial, sem chute: atualizamos quando o MEC publicar.</span>
+    </div>
+  </div>
+  <p><a href="/calendario-educacional-2027/">Ver o calendário completo, com a fonte de cada data</a></p>
+
+  <h2 class="secao">Editorias</h2>
+  <div class="grade">
+    {EDITORIAS.map((e) => (
+      <article class="card">
+        <p class="kicker">Editoria</p>
+        <h3><a href={`/${e.slug}/`}>{e.nome}</a></h3>
+        <p>{e.chamada}</p>
+      </article>
+    ))}
+  </div>
+
+  {recentes.length > 0 ? (
+    <>
+      <h2 class="secao">Guias recentes</h2>
+      <div class="grade">
+        {recentes.map((guia) => <CardGuia guia={guia} />)}
+      </div>
+    </>
+  ) : (
+    <>
+      <h2 class="secao">Primeiros guias em preparação</h2>
+      <p class="lead">
+        Estamos preparando a primeira leva de guias: Sisu 2027 passo a passo, resultado do
+        Enem e próximos passos, ProUni e Fies comparados com a conta feita, bolsa em escola
+        particular, lista de material escolar e como conferir uma faculdade EAD no e-MEC.
+        Cada guia entra no ar depois de conferido na fonte oficial.
+      </p>
+    </>
+  )}
+
+  <h2 class="secao">Como trabalhamos</h2>
+  <div class="grade">
+    <article class="card">
+      <h3>Fonte primária primeiro</h3>
+      <p>Edital, MEC, Inep, FNDE e e-MEC antes de qualquer resumo de terceiro. A fonte de cada prazo fica linkada no guia.</p>
+    </article>
+    <article class="card">
+      <h3>Previsão não é data</h3>
+      <p>Quando o edital ainda não saiu, dizemos que não saiu. Data só entra no texto quando o órgão publica.</p>
+    </article>
+    <article class="card">
+      <h3>Parceiro identificado</h3>
+      <p>Conteúdo de parceiro aparece identificado na página, separado do conteúdo editorial. Leia a <a href="/politica-editorial/">política editorial</a>.</p>
+    </article>
+  </div>
+</BaseLayout>

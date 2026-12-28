@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CardGuia from '../components/CardGuia.astro';
+import { EDITORIAS } from '../lib/site';
+import { getGuiasPublicados } from '../lib/guias';
+
+export function getStaticPaths() {
+  return EDITORIAS.map((e) => ({ params: { editoria: e.slug }, props: { editoria: e } }));
+}
+
+const { editoria } = Astro.props;
+const guias = (await getGuiasPublicados()).filter((g) => g.data.editoria === editoria.slug);
+---
+<BaseLayout title={editoria.nome} description={editoria.chamada}>
+  <p class="kicker">Editoria</p>
+  <h1>{editoria.nome}</h1>
+  <p class="lead">{editoria.descricao}</p>
+
+  <h2 class="secao">Perguntas que esta editoria responde</h2>
+  <ul>
+    {editoria.perguntas.map((p) => <li>{p}</li>)}
+  </ul>
+  <p class="meta">Fontes de referência: {editoria.fontes}</p>
+
+  {guias.length > 0 ? (
+    <>
+      <h2 class="secao">Guias publicados</h2>
+      <div class="grade">
+        {guias.map((guia) => <CardGuia guia={guia} />)}
+      </div>
+    </>
+  ) : (
+    <>
+      <h2 class="secao">Guias em preparação</h2>
+      <p>
+        Os primeiros guias desta editoria estão em preparação e entram no ar depois de
+        conferidos na fonte oficial. Enquanto isso, o
+        <a href="/calendario-educacional-2027/"> calendário educacional 2027</a> reúne os
+        prazos já confirmados do ano.
+      </p>
+    </>
+  )}
+</BaseLayout>
